@@ -52,6 +52,13 @@ export default function Navbar() {
   return (
     <>
       <style>{`
+        /* ── RESPONSIVE FIXES ── */
+        @media (max-width: 991px) {
+          .nav-cta {
+            display: none !important;
+          }
+        }
+
         /* ── DESKTOP SUBMENU DROPDOWN ── */
         .nav-item-has-submenu {
           position: relative;
@@ -385,6 +392,7 @@ export default function Navbar() {
               ))}
             </ul>
 
+            {/* Added .nav-cta here gets automatically hidden on mobile viewports */}
             <a href="tel:+919938884401" className="btn-primary nav-cta">
               <i className="fas fa-phone"></i> Call Now
             </a>

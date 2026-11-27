@@ -1064,7 +1064,7 @@ export default function ProductPage() {
         <div className="section-header center" style={{ marginBottom: "48px" }}>
           <div className="section-tag">Commercial &amp; Industrial</div>
           <h2 className="section-title">
-            High-Capacity{" "}
+            Dr. Aquagrand{" "}
             <span style={{ color: "var(--accent)" }}>RO Plants</span>
           </h2>
           <p className="section-sub">

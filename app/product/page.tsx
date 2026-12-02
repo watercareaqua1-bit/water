@@ -41,7 +41,7 @@ const AQUAGRAND_HOME_PRODUCTS = [
     badge: "Active Copper",
     color: "#b5541a",
     accent: "#e07830",
-    image: "/aquagrand-2.png",
+    image: "/aquagrand-2.jpg",
     features: [
       "Patented Active Copper Technology",
       "RO Purification & UV Led",

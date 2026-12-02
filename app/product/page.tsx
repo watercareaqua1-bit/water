@@ -21,7 +21,7 @@ const AQUAGRAND_HOME_PRODUCTS = [
     badge: "Mineral Charge",
     color: "#0a4f7a",
     accent: "#00b4d8",
-    image: "/aquagrand-1.png",
+    image: "/aquagrand-1.webp",
     features: [
       "Mineral Charge Technology",
       "RO Purification & UV Led",

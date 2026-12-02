@@ -7,286 +7,127 @@ function waLink(msg: string) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 
-// ─── DATA ───
+// ─── DATA (FROM PDF CATALOGUE) ───────────────────────────────────────────────
 
-const AQUAGRAND_PRODUCTS = [
+const AQUAGRAND_HOME_PRODUCTS = [
   {
     id: "ag-1",
-    name: "Dr. Aquagrand Classic Blue",
+    name: "Dr. Aquagrand Mineral Charge (Blue)",
     technology: "Mineral Charge Technology",
     purification: "RO + UV + TA",
-    storage: "10 Litres",
+    storage: "10 Liters",
     tds: "Up to 2,000 ppm",
-    price: "₹**,900",
-    badge: "Best Seller",
-    badgeType: "primary",
+    price: "₹18,900.00",
+    badge: "Mineral Charge",
     color: "#0a4f7a",
     accent: "#00b4d8",
+    image: "/aquagrand-1.png",
     features: [
       "Mineral Charge Technology",
-      "RO + UV + UV Led",
+      "RO Purification & UV Led",
       "Taste Adjuster",
-      "Zero Pressure Operation",
-      "Multiple Water Sources",
+      "Works even at Zero Water Pressure",
+      "For Multiple Sources of Water",
     ],
   },
   {
     id: "ag-2",
-    name: "Dr. Aquagrand Copper Pro",
+    name: "Dr. Aquagrand Active Copper (Black & Orange)",
     technology: "Patented Active Copper Technology",
     purification: "RO + UV + TA",
-    storage: "10 Litres",
+    storage: "10 Liters",
     tds: "Up to 2,000 ppm",
-    price: "₹**,900",
-    badge: "Copper Rich",
-    badgeType: "copper",
+    price: "₹18,900.00",
+    badge: "Active Copper",
     color: "#b5541a",
     accent: "#e07830",
+    image: "/aquagrand-2.png",
     features: [
-      "Active Copper Technology",
-      "RO + UV + UV Led",
+      "Patented Active Copper Technology",
+      "RO Purification & UV Led",
       "Taste Adjuster",
-      "Zero Pressure Operation",
-      "Multiple Water Sources",
+      "Works even at Zero Water Pressure",
+      "For Multiple Sources of Water",
     ],
   },
   {
     id: "ag-3",
-    name: "Dr. Aquagrand Pro Black",
+    name: "Dr. Aquagrand Active Copper Pro (Black & Copper)",
     technology: "Patented Active Copper Technology",
     purification: "RO + UV + TA",
-    storage: "10 Litres",
+    storage: "10 Liters",
     tds: "Up to 2,000 ppm",
-    price: "₹**,500",
-    badge: "Premium",
-    badgeType: "gold",
+    price: "₹21,500.00",
+    badge: "Premium Copper",
     color: "#1a1a1a",
     accent: "#c9a84c",
+    image: "/aquagrand-3.png",
     features: [
-      "Active Copper Technology",
-      "RO + UV + UV Led",
-      "Digital Display Panel",
-      "Zero Pressure Operation",
-      "FDA & CE Certified",
+      "Patented Active Copper Technology",
+      "RO Purification & UV Led",
+      "Taste Adjuster",
+      "Works even at Zero Water Pressure",
+      "For Multiple Sources of Water",
     ],
   },
   {
     id: "ag-4",
-    name: "Dr. Aquagrand Copper Infusion",
+    name: "Dr. Aquagrand Mineral Charge Pro (White & Blue)",
     technology: "Mineral Charge Technology",
     purification: "RO + UV + TA",
-    storage: "10 Litres",
+    storage: "10 Liters",
     tds: "Up to 2,000 ppm",
-    price: "₹**,500",
+    price: "₹21,500.00",
     badge: "Popular",
-    badgeType: "primary",
     color: "#0077b6",
     accent: "#48cae4",
+    image: "/aquagrand-4.png",
     features: [
       "Mineral Charge Technology",
-      "Copper Infusion Filter",
-      "RO + UV + UV Led",
+      "RO Purification & UV Led",
       "Taste Adjuster",
-      "Zero Pressure Operation",
+      "Works even at Zero Water Pressure",
+      "For Multiple Sources of Water",
     ],
   },
   {
     id: "ag-5",
-    name: "Dr. Aquagrand Alkaline Green",
+    name: "Dr. Aquagrand Alkaline Pro (White & Green)",
     technology: "Patented Alkaline Technology",
     purification: "RO + UV + TA",
-    storage: "10 Litres",
+    storage: "10 Liters",
     tds: "Up to 2,000 ppm",
-    price: "₹**,500",
+    price: "₹21,500.00",
     badge: "Alkaline",
-    badgeType: "green",
     color: "#2d6a4f",
     accent: "#74c69d",
+    image: "/aquagrand-5.png",
     features: [
       "Patented Alkaline Technology",
-      "RO + UV + UV Led",
+      "RO Purification & UV Led",
       "Taste Adjuster",
-      "pH Balanced Water",
-      "Zero Pressure Operation",
+      "Works even at Zero Water Pressure",
+      "For Multiple Sources of Water",
     ],
   },
   {
     id: "ag-6",
-    name: "Dr. Aquagrand Copper Elite",
+    name: "Dr. Aquagrand Active Copper Elite",
     technology: "Patented Active Copper Technology",
     purification: "RO + UV + TA",
-    storage: "10 Litres",
+    storage: "10 Liters",
     tds: "Up to 2,000 ppm",
-    price: "₹**,500",
+    price: "₹21,500.00",
     badge: "New",
-    badgeType: "accent",
     color: "#7b2d00",
     accent: "#e07830",
+    image: "/aquagrand-6.png",
     features: [
-      "Active Copper Technology",
-      "RO + UV + UV Led",
+      "Patented Active Copper Technology",
+      "RO Purification & UV Led",
       "Taste Adjuster",
-      "Zero Pressure Operation",
-      "Multiple Water Sources",
-    ],
-  },
-];
-
-const KENT_PRODUCTS: {
-  id: string;
-  name: string;
-  tag: string;
-  tagType: string;
-  purification: string;
-  storage: string;
-  flow: string;
-  features: string[];
-  price?: string;
-}[] = [
-  {
-    id: "kt-1",
-    name: "KENT Grand Plus",
-    tag: "Most Popular",
-    tagType: "gold",
-    purification: "RO + UV + UF + TDS Control + UV in Tank",
-    storage: "9 Litres",
-    flow: "20 L/hr",
-    features: [
-      "Multi-stage RO+UV+UF purification",
-      "UV LED in storage tank",
-      "Zero Water Wastage Technology™",
-      "Retains natural minerals",
-      "Digital display",
-      "Auto on/off",
-    ],
-  },
-  {
-    id: "kt-2",
-    name: "KENT Grand Star",
-    tag: "Digital Display",
-    tagType: "primary",
-    purification: "RO + UV + UF + TDS Control + UV in Tank",
-    storage: "9 Litres",
-    flow: "20 L/hr",
-    features: [
-      "Digital display of minerals & purity",
-      "Real-time TDS monitoring",
-      "UV LED storage tank protection",
-      "Zero Water Wastage™",
-      "Filter life & RO flow display",
-      "Auto-flushing alert",
-    ],
-  },
-  {
-    id: "kt-3",
-    name: "KENT Crystal Star",
-    tag: "New",
-    tagType: "accent",
-    purification: "RO + UV + UF + TDS Control + UV in Tank",
-    storage: "11 Litres",
-    flow: "20 L/hr",
-    features: [
-      "Digital display of minerals & purity",
-      "11L tank with water level indicator",
-      "Mineral Saving Technology",
-      "UV LED in tank",
-      "Zero Water Wastage™",
-      "Computer controlled",
-    ],
-  },
-  {
-    id: "kt-4",
-    name: "KENT Pearl Star",
-    tag: "New",
-    tagType: "accent",
-    purification: "RO + UV + UF + TDS Control + Detachable Tank",
-    storage: "11 Litres",
-    flow: "20 L/hr",
-    features: [
-      "Transparent detachable tank",
-      "Easy on-site cleaning",
-      "Mineral Saving Technology",
-      "Digital display",
-      "Zero Water Wastage™",
-      "Removes dissolved impurities",
-    ],
-  },
-  {
-    id: "kt-5",
-    name: "KENT Pearl",
-    tag: "Popular",
-    tagType: "primary",
-    purification: "RO + UV + UF + TDS Control",
-    storage: "8 Litres",
-    flow: "20 L/hr",
-    features: [
-      "Transparent detachable 8L tank",
-      "Easy regular cleaning",
-      "Retains natural minerals",
-      "Zero Water Wastage™",
-      "Removes bacteria & viruses",
-      "High purification capacity",
-    ],
-  },
-  {
-    id: "kt-6",
-    name: "KENT Gold Plus",
-    tag: "Non-Electric",
-    tagType: "green",
-    purification: "UF Purification",
-    storage: "20 Litres",
-    flow: "No Electricity",
-    features: [
-      "Works without electricity",
-      "Hollow Fiber UF Membrane",
-      "Removes bacteria & cysts",
-      "Activated Carbon Filter",
-      "Food grade plastic",
-      "Suitable for rural/low TDS water",
-    ],
-  },
-];
-
-const BD_PRODUCTS: {
-  id: string;
-  name: string;
-  purification: string;
-  storage: string;
-  flow: string;
-  badge: string;
-  features: string[];
-  price?: string;
-}[] = [
-  {
-    id: "bd-1",
-    name: "BLACK+DECKER Zenith",
-    purification: "RO + UV + UF + Copper + Alkaline + Mineral Controller",
-    storage: "8 Litres",
-    flow: "20 L/hr",
-    badge: "Premium International",
-    features: [
-      "Multi-stage purification (6-in-1)",
-      "Copper infusion for health",
-      "Alkaline water technology",
-      "Retains essential minerals",
-      "ISI Certified",
-      "Stylish modern design",
-    ],
-  },
-  {
-    id: "bd-2",
-    name: "BLACK+DECKER Crest",
-    purification: "RO + UV + UF + Mineral Controller",
-    storage: "8 Litres",
-    flow: "20 L/hr",
-    badge: "Easy Clean",
-    features: [
-      "Detachable tank — easy cleaning",
-      "Multi-stage RO+UV+UF purification",
-      "Mineral Controller retains minerals",
-      "Tastier & healthier water",
-      "ISI Certified",
-      "Kitchen-aesthetic design",
+      "Works even at Zero Water Pressure",
+      "For Multiple Sources of Water",
     ],
   },
 ];
@@ -294,59 +135,59 @@ const BD_PRODUCTS: {
 const COMMERCIAL_PRODUCTS = [
   {
     id: "comm-1",
-    name: "Commercial RO Plant",
-    capacity: "25–30 LPH",
-    type: "RO Plant",
+    name: "Commercial R.O. Plant (25–30 LPH)",
+    roCapacity: "25–30 Ltr./Hr.",
+    roFinish: "Premium White",
     filtration: "5 Stage Filtration",
-    price: "₹34,880",
-    priceNote: "Premium White — Incl. all Taxes",
-    uvPrice: "₹14,500",
-    uvCapacity: "60–80 LPH",
+    roPrice: "₹34,880/-",
+    priceNote: "Incl. of all Taxes",
+    uvCapacity: "60–80 Ltr./Hr.",
+    uvPrice: "₹14,500/-",
     forUse: "Small offices, clinics, shops",
-    color: "#0a4f7a",
-    image: "Commercial-RO-Plant–25–30-LPH.png",
+    image: "/Commercial-RO-Plant–25–30-LPH.png",
     features: [
-      "5 Stage Filtration (PPF / GAC / CTO)",
-      "25–30 Ltr./Hr. RO Capacity (Premium White)",
-      "Optional UV Plant: 60–80 Ltr./Hr. (MRP ₹14,500)",
+      "5 Stage Filtration",
+      "RO Plant: 25–30 Ltr./Hr. Premium White (M.R.P.: ₹34,880/-)",
+      "UV Plant Option: 60–80 Ltr./Hr. (M.R.P.: ₹14,500/-)",
+      "Incl. of all Taxes",
     ],
   },
   {
     id: "comm-2",
-    name: "Commercial RO Plant",
-    capacity: "50–55 LPH",
-    type: "RO Plant",
+    name: "Commercial R.O. Plant (50–55 LPH)",
+    roCapacity: "50–55 Ltr./Hr.",
+    roFinish: "Premium White",
     filtration: "5 Stage Filtration",
-    price: "₹44,880",
-    priceNote: "Premium White — Incl. all Taxes",
-    uvPrice: "₹22,500",
-    uvCapacity: "100–120 LPH",
+    roPrice: "₹44,880/-",
+    priceNote: "Incl. of all Taxes",
+    uvCapacity: "100–120 Ltr./Hr.",
+    uvPrice: "₹22,500/-",
     forUse: "Restaurants, medium offices",
-    color: "#0a4f7a",
-    image: "commercial-ro-50-55.png",
+    image: "/commercial-ro-50-55.png",
     features: [
-      "5 Stage Filtration (PPF / GAC / CTO)",
-      "50–55 Ltr./Hr. RO Capacity (Premium White)",
-      "Optional UV Plant: 100–120 Ltr./Hr. (MRP ₹22,500)",
+      "5 Stage Filtration",
+      "RO Plant: 50–55 Ltr./Hr. Premium White (M.R.P.: ₹44,880/-)",
+      "UV Plant Option: 100–120 Ltr./Hr. (M.R.P.: ₹22,500/-)",
+      "Incl. of all Taxes",
     ],
   },
   {
     id: "comm-3",
-    name: "Commercial RO Plant",
-    capacity: "100–110 LPH",
-    type: "RO Plant",
+    name: "Commercial R.O. Plant (100–110 LPH)",
+    roCapacity: "100–110 Ltr./Hr.",
+    roFinish: "Premium White",
     filtration: "5 Stage Filtration",
-    price: "₹95,000",
-    priceNote: "Premium White — Incl. all Taxes",
-    uvPrice: "₹34,500",
-    uvCapacity: "200–220 LPH",
+    roPrice: "₹95,000/-",
+    priceNote: "Incl. of all Taxes",
+    uvCapacity: "200–220 Ltr./Hr.",
+    uvPrice: "₹34,500/-",
     forUse: "Hotels, hospitals, schools",
-    color: "#0a4f7a",
-    image: "commercial-ro-100-110.png",
+    image: "/commercial-ro-100-110.png",
     features: [
-      "5 Stage Filtration (PPF / GAC / CTO)",
-      "100–110 Ltr./Hr. RO Capacity (Premium White)",
-      "Optional UV Plant: 200–220 Ltr./Hr. (MRP ₹34,500)",
+      "5 Stage Filtration (CTO / GAC / PPF)",
+      "RO Plant: 100–110 Ltr./Hr. Premium White (M.R.P.: ₹95,000/-)",
+      "UV Plant Option: 200–220 Ltr./Hr. (M.R.P.: ₹34,500/-)",
+      "Incl. of all Taxes",
     ],
   },
 ];
@@ -355,85 +196,122 @@ const INDUSTRIAL_PRODUCTS = [
   {
     id: "ind-1",
     name: "250 LPH Plant",
-    price: "₹1,05,000",
+    price: "₹1,05,000/-",
     note: "+ GST",
     forUse: "Small industries, hostels",
-    image: "industrial-250-lph.jpg",
-    features: [
-      "SS Skid 202 (1)",
-      "High Pressure Pump: LUB LCR-2/11 (1)",
-      "Raw Water Pump: CRI (1)",
-      "LCM RO Panel Deluxe Pro & Dosing Pump (1)",
-      "LCM Solenoid Valve & Low Pressure Switch-IND",
-      "LCM Vessel 1248 & Multiport Valve 25MB T",
-      'Vacuum Breaker (1) & 20" Big Blue Jumbo Housing (1)',
-      '20" 4.5" PP Filter (1) & FRP Pressure Tube 4040 (1)',
-      "Rota Meter 50–500 LPH (2) & Pressure Gauges",
-      "Sand Media: 80 KG | Carbon Media: 15 KG",
-      "UPVC Pipe Fitting: 1 Set",
+    image: "/industrial-250-lph.jpg",
+    specs: [
+      { label: "SS Skid 202", qty: "1" },
+      { label: "High Pressure Pump - LUB LCR-2/11", qty: "1" },
+      { label: "Raw Water Pump - CRI", qty: "1" },
+      { label: "LCM RO Panel - Deluxe Pro", qty: "1" },
+      { label: "LCM Dosing Pump", qty: "1" },
+      { label: "LCM Solenoid Valve", qty: "1" },
+      { label: "Low Pressure Switch - IND", qty: "1" },
+      { label: "LCM Vessel 1248", qty: "1" },
+      { label: "LCM Multiport Valve 25MB T", qty: "1" },
+      { label: "Vacuum Breaker", qty: "1" },
+      { label: '20" Big Blue Jumbo Housing V/T', qty: "1" },
+      { label: '20" 4.5" PP Filter', qty: "1" },
+      { label: "LCM Pressure Tube 4040-FRP", qty: "1" },
+      { label: "LCM Rota Meter 50-500 LPH", qty: "2" },
+      { label: "LCM Pressure Gauge - 21 KG", qty: "2" },
+      { label: "LCM Pressure Gauge - 7 KG", qty: "1" },
+      { label: "Sand Media", qty: "80 KG" },
+      { label: "Carbon Media", qty: "15 KG" },
+      { label: "UPVC Pipe Fitting", qty: "1 Set" },
     ],
   },
   {
     id: "ind-2",
     name: "500 LPH Plant",
-    price: "₹1,45,000",
+    price: "₹1,45,000/-",
     note: "+ GST",
     forUse: "Medium industries, factories",
-    image: "industrial-500-lph.jpg",
-    features: [
-      "SS Skid 202 (1)",
-      "High Pressure Pump: LUBI/LCR-2/15 (1)",
-      "Raw Water Pump: CRI (1)",
-      "LCM RO Panel Deluxe Pro (1) & Dosing Pump (1)",
-      "LCM Solenoid Valve (1), LPS & HPS-IND (1 each)",
-      "LCM Vessel 1054 (2) & Multiport Valve 25NB T (2)",
-      'Vacuum Breaker (1) & 20" Big Blue Jumbo Housing (1)',
-      '20" 4.5" PP Filter (1) & FRP Pressure Tube 4040 (2)',
-      "Rota Meter 120–1200 LPH (2) & Pressure Gauges",
-      "Sand Media: 120 KG | Carbon Media: 26 KG",
-      "UPVC Pipe Fitting: 1 Set",
+    image: "/industrial-500-lph.jpg",
+    specs: [
+      { label: "SS Skid 202", qty: "1" },
+      { label: "High Pressure Pump - LUBI/LCR-2/15", qty: "1" },
+      { label: "Raw Water Pump - CRI", qty: "1" },
+      { label: "LCM RO Panel - Deluxe Pro", qty: "1" },
+      { label: "LCM Dosing Pump", qty: "1" },
+      { label: "LCM Solenoid Valve", qty: "1" },
+      { label: "Low Pressure Switch - IND", qty: "1" },
+      { label: "High Pressure Switch - IND", qty: "1" },
+      { label: "LCM Vessel 1054", qty: "2" },
+      { label: "LCM Multiport Valve 25NB T", qty: "2" },
+      { label: "Vacuum Breaker", qty: "1" },
+      { label: '20" Big Blue Jumbo Housing V/T', qty: "1" },
+      { label: '20" 4.5" PP Filter', qty: "1" },
+      { label: "LCM Pressure Tube 4040-FRP", qty: "2" },
+      { label: "LCM Rota Meter 120-1200 LPH", qty: "2" },
+      { label: "LCM Pressure Gauge - 21 KG", qty: "2" },
+      { label: "LCM Pressure Gauge - 7 KG", qty: "1" },
+      { label: "Sand Media", qty: "120 KG" },
+      { label: "Carbon Media", qty: "26 KG" },
+      { label: "UPVC Pipe Fitting", qty: "1 Set" },
     ],
   },
   {
     id: "ind-3",
     name: "1000 LPH Plant",
-    price: "₹1,95,000",
+    price: "₹1,95,000/-",
     note: "+ GST",
     forUse: "Large industries, townships",
-    image: "industrial-1000-lph.webp",
-    features: [
-      "SS Skid 202 (1)",
-      "High Pressure Pump: LUBI/LCR-2/18 (1)",
-      "Raw Water Pump: CRI (1)",
-      "LCM RO Panel Premium Pro (1) & Dosing Pump (1)",
-      "LCM Solenoid Valve (1), LPS & HPS-IND (1 each)",
-      "LCM Vessel 1354 (2) & Multiport Valve 25NB T (2)",
-      'Vacuum Breaker (1) & 20" Big Blue Jumbo Housing (2)',
-      '20" 4.5" PP Filter (2) & FRP Pressure Tube 4040 (4)',
-      "Rota Meter 240–2400 LPH (2) & Pressure Gauges",
-      "Sand Media: 160 KG | Carbon Media: 50 KG",
-      "UPVC Pipe Fitting: 1 Set",
+    image: "/industrial-1000-lph.webp",
+    specs: [
+      { label: "SS Skid 202", qty: "1" },
+      { label: "High Pressure Pump - LUBI/LCR-2/18", qty: "1" },
+      { label: "Raw Water Pump - CRI", qty: "1" },
+      { label: "LCM RO Panel - Premium Pro", qty: "1" },
+      { label: "LCM Dosing Pump", qty: "1" },
+      { label: "LCM Solenoid Valve", qty: "1" },
+      { label: "Low Pressure Switch - IND", qty: "1" },
+      { label: "High Pressure Switch - IND", qty: "1" },
+      { label: "LCM Vessel 1354", qty: "2" },
+      { label: "LCM Multiport Valve 25NB T", qty: "2" },
+      { label: "Vacuum Breaker", qty: "1" },
+      { label: '20" Big Blue Jumbo Housing V/T', qty: "2" },
+      { label: '20" 4.5" PP Filter', qty: "2" },
+      { label: "LCM Pressure Tube 4040-FRP", qty: "4" },
+      { label: "LCM Rota Meter 240-2400 LPH", qty: "2" },
+      { label: "LCM Pressure Gauge - 21 KG", qty: "2" },
+      { label: "LCM Pressure Gauge - 7 KG", qty: "1" },
+      { label: "Sand Media", qty: "160 KG" },
+      { label: "Carbon Media", qty: "50 KG" },
+      { label: "UPVC Pipe Fitting", qty: "1 Set" },
     ],
   },
   {
     id: "ind-4",
     name: "2000 LPH Plant",
-    price: "₹3,05,000",
+    price: "₹3,05,000/-",
     note: "+ GST",
     forUse: "Very large industries, municipal",
-    image: "industrial-2000-lph.webp",
-    features: [
-      "SS Skid 202 (1)",
-      "High Pressure Pump: LUBI LCR-4/19 (1)",
-      "Raw Water Pump: LUBI MDH-14H (1)",
-      "LCM RO Panel-1-3 A9 (1) & Dosing Pump (1)",
-      "LCM Solenoid Valve (1), Danfoss LPS & HPS (1 each)",
-      "LCM Vessel 1665 (2) & Multiport Valve 40NB (2)",
-      'Vacuum Breaker (1) & 20" Big Blue Jumbo Housing 1.5" (2)',
-      '20" 4.5" PP Filter (2) & Side Port FRP Tube 8080 (1)',
-      "Rota Meter 600–6000 LPH (1) & 360–3600 LPH (1)",
-      "Sand Media: 240 KG | Carbon Media: 75 KG",
-      "UPVC Pipe Fitting: 1 Set & SS Pipeline After HP Pump: 120 KG",
+    image: "/industrial-2000-lph.webp",
+    specs: [
+      { label: "SS Skid 202", qty: "1" },
+      { label: "High Pressure Pump - LUBI LCR-4/19", qty: "1" },
+      { label: "Raw Water Pump - LUBI MDH-14H", qty: "1" },
+      { label: "LCM RO Panel - 1-3 A9", qty: "1" },
+      { label: "LCM Dosing Pump", qty: "1" },
+      { label: "LCM Solenoid Valve", qty: "1" },
+      { label: "Low Pressure Switch - Danfoss", qty: "1" },
+      { label: "High Pressure Switch - Danfoss", qty: "1" },
+      { label: "LCM Vessel 1665", qty: "2" },
+      { label: "LCM Multiport Valve 40NB 1", qty: "2" },
+      { label: "Vacuum Breaker", qty: "1" },
+      { label: '20" Big Blue Jumbo Housing V 1.5"', qty: "2" },
+      { label: '20" 4.5" PP Filter', qty: "2" },
+      { label: "LCM Pressure Tube Side Port FRP 8080", qty: "1" },
+      { label: "LCM Rota Meter 600-6000 LPH", qty: "1" },
+      { label: "LCM Rota Meter 360-3600 LPH", qty: "1" },
+      { label: "LCM Pressure Gauge - 21 KG", qty: "2" },
+      { label: "LCM Pressure Gauge - 7 KG", qty: "1" },
+      { label: "Sand Media", qty: "240 KG" },
+      { label: "Carbon Media", qty: "75 KG" },
+      { label: "UPVC Pipe Fitting", qty: "1 Set" },
+      { label: "After High Pressure Pump SS Pipe Line", qty: "120 KG" },
     ],
   },
 ];
@@ -445,20 +323,20 @@ export default function ProductPage() {
       {/* ── HERO ── */}
       <section className="page-hero page-hero-product">
         <div className="container">
-          <div className="section-tag">Our Products</div>
+          <div className="section-tag">Dr. Aquagrand — Drink Pure, Be Sure</div>
           <h1 className="section-title" style={{ color: "#fff" }}>
-            Premium RO Purifiers &amp;{" "}
-            <span style={{ color: "var(--accent-2)" }}>Genuine Filters</span>
+            Dr. Aquagrand{" "}
+            <span style={{ color: "var(--accent-2)" }}>Water Purifiers &amp; RO Plants</span>
           </h1>
           <p className="section-sub">
-            Dr. Aquagrand, Kent, and Black+Decker systems — from compact home
-            purifiers to large industrial plants. All products supplied with
-            installation &amp; after-sales support.
+            Complete Dr. Aquagrand product range — from domestic RO+UV+TA water purifiers
+            to commercial and industrial RO plants (25 LPH to 2000 LPH) with installation
+            and after-sales support.
           </p>
           <div className="hero-actions">
             <a
               href={waLink(
-                "Hi! I want to enquire about an RO purifier from your product range.",
+                "Hi! I want to enquire about Dr. Aquagrand RO purifiers and plants.",
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -473,26 +351,97 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* ── AQUAGRAND PRODUCTS ── */}
-      <section id="aquagrand" className="container page-content">
+      {/* ── QUICK SECTION NAV ── */}
+      <div
+        style={{
+          background: "var(--water-1)",
+          borderBottom: "1px solid var(--water-2)",
+          padding: "14px 0",
+          position: "sticky",
+          top: 0,
+          zIndex: 20,
+        }}
+      >
+        <div
+          className="container"
+          style={{
+            display: "flex",
+            gap: "12px",
+            justifyContent: "center",
+            flexWrap: "wrap",
+          }}
+        >
+          <a
+            href="#aquagrand-home"
+            style={{
+              padding: "8px 18px",
+              borderRadius: "30px",
+              background: "var(--primary)",
+              color: "#fff",
+              fontSize: "0.82rem",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Domestic RO Purifiers (6 Models)
+          </a>
+          <a
+            href="#commercial-ro"
+            style={{
+              padding: "8px 18px",
+              borderRadius: "30px",
+              background: "#fff",
+              color: "var(--primary)",
+              border: "1px solid var(--water-2)",
+              fontSize: "0.82rem",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Commercial R.O. Plants (25–110 LPH)
+          </a>
+          <a
+            href="#industrial-ro"
+            style={{
+              padding: "8px 18px",
+              borderRadius: "30px",
+              background: "#fff",
+              color: "var(--primary)",
+              border: "1px solid var(--water-2)",
+              fontSize: "0.82rem",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Industrial RO Plants (250–2000 LPH)
+          </a>
+        </div>
+      </div>
+
+      {/* ── 1. DR. AQUAGRAND HOME RO PURIFIERS ── */}
+      <section id="aquagrand-home" className="container page-content">
         <div className="section-header center" style={{ marginBottom: "48px" }}>
-          <div className="section-tag">Dr. Aquagrand</div>
+          <div className="section-tag">Dr. Aquagrand Domestic Range</div>
           <h2 className="section-title">
             Home RO <span style={{ color: "var(--accent)" }}>Purifiers</span>
           </h2>
           <p className="section-sub">
-            Advanced RO+UV+TA systems with Mineral Charge, Active Copper, and
-            Alkaline technologies. All models handle TDS up to 2,000 ppm and
-            work at zero water pressure.
+            RO + UV + TA purifiers featuring Mineral Charge, Patented Active Copper,
+            and Patented Alkaline technologies. Works even at Zero Water Pressure for
+            multiple sources of water up to 2,000 ppm TDS.
           </p>
         </div>
 
         <div className="products-grid">
-          {AQUAGRAND_PRODUCTS.map((p) => (
+          {AQUAGRAND_HOME_PRODUCTS.map((p) => (
             <article
               key={p.id}
               className="product-card"
-              style={{ borderTop: `4px solid ${p.accent}` }}
+              style={{
+                borderTop: `4px solid ${p.accent}`,
+                display: "flex",
+                flexDirection: "column",
+              }}
             >
               <div
                 className="product-badge-tag"
@@ -507,78 +456,89 @@ export default function ProductPage() {
               <div
                 className="product-img-wrap"
                 style={{
-                  background: `linear-gradient(180deg,${p.color}18 0%,${p.accent}10 100%)`,
-                  minHeight: "180px",
+                  background: `linear-gradient(180deg,${p.color}14 0%,${p.accent}08 100%)`,
+                  minHeight: "210px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: "16px",
                 }}
               >
                 <img
-                  src="https://5.imimg.com/data5/EX/QH/MY-25030051/aquagrand-15-litres-aqua-natural-ro-auto-tds-controll-2cro-uv-250x250.png"
+                  src={p.image}
                   alt={p.name}
-                  style={{ maxWidth: "100%", height: "auto" }}
-                />
-                <div
                   style={{
-                    width: "100%",
-                    height: "100%",
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
+                    maxWidth: "180px",
+                    maxHeight: "180px",
+                    objectFit: "contain",
                   }}
-                ></div>
+                />
               </div>
 
-              <div className="product-body">
-                <div className="product-model">{p.purification}</div>
-                <h3 className="product-name">{p.name}</h3>
+              <div
+                className="product-body"
+                style={{
+                  flex: 1,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div>
+                  <div className="product-model">{p.purification}</div>
+                  <h3 className="product-name">{p.name}</h3>
 
-                <ul className="product-features">
-                  {p.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
+                  <ul className="product-features">
+                    {p.features.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
 
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "12px",
-                    marginBottom: "14px",
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <span
+                  <div
                     style={{
-                      fontSize: "0.75rem",
-                      background: "var(--water-1)",
-                      color: "var(--primary)",
-                      padding: "4px 10px",
-                      borderRadius: "20px",
-                      fontWeight: 600,
+                      display: "flex",
+                      gap: "8px",
+                      marginBottom: "16px",
+                      flexWrap: "wrap",
                     }}
                   >
-                    {p.storage}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: "0.75rem",
-                      background: "var(--water-1)",
-                      color: "var(--primary)",
-                      padding: "4px 10px",
-                      borderRadius: "20px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    TDS {p.tds}
-                  </span>
+                    <span
+                      style={{
+                        fontSize: "0.74rem",
+                        background: "var(--water-1)",
+                        color: "var(--primary)",
+                        padding: "4px 10px",
+                        borderRadius: "20px",
+                        fontWeight: 600,
+                      }}
+                    >
+                      Storage: {p.storage}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: "0.74rem",
+                        background: "var(--water-1)",
+                        color: "var(--primary)",
+                        padding: "4px 10px",
+                        borderRadius: "20px",
+                        fontWeight: 600,
+                      }}
+                    >
+                      TDS {p.tds}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="product-footer">
                   <div className="product-price">
                     <small>MRP</small>
-                    <span style={{ color: p.color }}>{p.price}</span>
+                    <span style={{ color: p.color, fontWeight: 700 }}>
+                      {p.price}
+                    </span>
                   </div>
                   <a
                     href={waLink(
-                      `Hi! I'm interested in the ${p.name} (${p.price}). Please share details.`,
+                      `Hi! I'm interested in ${p.name} (MRP ${p.price}). Please share details.`,
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -587,7 +547,7 @@ export default function ProductPage() {
                       background: `linear-gradient(135deg,${p.color},${p.accent})`,
                     }}
                   >
-                    Buy Now
+                    <i className="fab fa-whatsapp" /> Enquire
                   </a>
                 </div>
               </div>
@@ -596,18 +556,19 @@ export default function ProductPage() {
         </div>
 
         <div className="page-quote" style={{ marginTop: "48px" }}>
-          <h3>All Dr. Aquagrand models include</h3>
+          <h3>Standard Across All Dr. Aquagrand Domestic Models</h3>
           <p
             style={{
-              color: "rgba(255,255,255,0.85)",
+              color: "rgba(255,255,255,0.88)",
               marginTop: "12px",
               lineHeight: 1.7,
             }}
           >
-            ✅ Works at <strong>Zero Water Pressure</strong> | ✅ Suitable for{" "}
-            <strong>Tap, Tanker &amp; Borewell</strong> water | TDS up to{" "}
-            <strong>2,000 ppm</strong> | <strong>10 Litre</strong> storage tank
-            | UV Led disinfection | Taste Adjuster
+            ✅ <strong>RO + UV + TA</strong> Purification | ✅{" "}
+            <strong>UV Led</strong> &amp; <strong>Taste Adjuster</strong> | ✅ Works
+            even at <strong>Zero Water Pressure</strong> | ✅{" "}
+            <strong>10 Liters</strong> Storage Capacity | ✅ For{" "}
+            <strong>Multiple Sources of Water</strong> (TDS up to 2,000 ppm)
           </p>
           <div style={{ marginTop: "24px" }}>
             <a
@@ -624,572 +585,177 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* ── KENT PRODUCTS ── */}
+      {/* ── 2. COMMERCIAL R.O. PLANTS ── */}
       <section
-        id="kent"
+        id="commercial-ro"
         className="container page-content"
         style={{ paddingTop: "80px" }}
       >
         <div className="section-header center" style={{ marginBottom: "48px" }}>
-          <div className="section-tag">Kent RO</div>
+          <div className="section-tag">Commercial Series</div>
           <h2 className="section-title">
-            Kent <span style={{ color: "var(--accent)" }}>Water Purifiers</span>
+            Dr. Aquagrand{" "}
+            <span style={{ color: "var(--accent)" }}>Commercial R.O. Plants</span>
           </h2>
           <p className="section-sub">
-            World-renowned Mineral RO™ purifiers with Zero Water Wastage
-            Technology™, WQA &amp; NSF certified, with 1-year warranty + 3-year
-            extended FREE service.
+            5-Stage Filtration Premium White commercial RO systems with optional UV
+            Plant configurations — ideal for offices, clinics, restaurants, hotels,
+            and schools.
           </p>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            gap: "16px",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            marginBottom: "48px",
-          }}
-        >
-          {[
-            "WQA Certified (USA)",
-            "NSF Certified",
-            "IAMPO Certified",
-            "4 Years Free Service",
-            "UNESCO Award Winner",
-          ].map((b) => (
-            <span
-              key={b}
+        <div className="commercial-grid">
+          {COMMERCIAL_PRODUCTS.map((p) => (
+            <article
+              key={p.id}
+              className="commercial-card"
               style={{
-                background: "var(--water-1)",
-                color: "var(--primary)",
-                padding: "8px 16px",
-                borderRadius: "30px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
                 border: "1px solid var(--water-2)",
               }}
             >
-              ✓ {b}
-            </span>
-          ))}
-        </div>
-
-        <div className="products-grid">
-          {KENT_PRODUCTS.map((p) => (
-            <article
-              key={p.id}
-              className={`product-card${p.tag === "Most Popular" || p.tag === "Popular" ? " featured" : ""}`}
-            >
-              {p.tag === "Most Popular" || p.tag === "Popular" ? (
+              <div>
                 <div
-                  className="product-badge-tag"
                   style={{
-                    background: "linear-gradient(135deg,#c9a84c,#f0cc6c)",
-                    color: "#062e48",
+                    marginBottom: "16px",
+                    borderRadius: "12px",
+                    overflow: "hidden",
+                    background: "var(--water-1)",
+                    padding: "16px",
+                    textAlign: "center",
+                    position: "relative",
                   }}
                 >
-                  {p.tag}
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: "10px",
+                      right: "10px",
+                      background: "var(--primary)",
+                      color: "#fff",
+                      fontSize: "0.7rem",
+                      fontWeight: 700,
+                      padding: "4px 10px",
+                      borderRadius: "20px",
+                    }}
+                  >
+                    {p.roFinish}
+                  </span>
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    style={{
+                      maxWidth: "100%",
+                      maxHeight: "170px",
+                      objectFit: "contain",
+                      margin: "0 auto",
+                    }}
+                  />
                 </div>
-              ) : (
-                <div className="product-badge-tag">{p.tag}</div>
-              )}
 
-              <div
-                className="product-img-wrap kent-bg"
-                style={{ minHeight: "160px" }}
-              >
-                <img
-                  src="https://5.imimg.com/data5/EX/QH/MY-25030051/aquagrand-15-litres-aqua-natural-ro-auto-tds-controll-2cro-uv-250x250.png"
-                  alt={p.name}
-                  style={{ maxWidth: "100%", height: "auto" }}
-                />
-              </div>
+                <h3>{p.name}</h3>
+                <p
+                  style={{
+                    color: "var(--text-light)",
+                    fontSize: "0.82rem",
+                    marginBottom: "12px",
+                  }}
+                >
+                  {p.forUse}
+                </p>
 
-              <div className="product-body">
-                <div className="product-model">Kent</div>
-                <h3 className="product-name">{p.name}</h3>
+                <ul className="comm-specs">
+                  <li>
+                    <span>Filtration</span>
+                    <span style={{ fontWeight: 600 }}>{p.filtration}</span>
+                  </li>
+                  <li>
+                    <span>RO Capacity</span>
+                    <span style={{ fontWeight: 600 }}>{p.roCapacity}</span>
+                  </li>
+                  <li>
+                    <span>RO Plant M.R.P.</span>
+                    <span style={{ color: "var(--primary)", fontWeight: 700 }}>
+                      {p.roPrice}
+                    </span>
+                  </li>
+                  <li>
+                    <span>UV Plant Capacity</span>
+                    <span style={{ fontWeight: 600 }}>{p.uvCapacity}</span>
+                  </li>
+                  <li>
+                    <span>UV Plant M.R.P.</span>
+                    <span style={{ color: "var(--accent)", fontWeight: 700 }}>
+                      {p.uvPrice}
+                    </span>
+                  </li>
+                </ul>
 
-                <ul className="product-features">
+                <ul
+                  className="product-features"
+                  style={{ textAlign: "left", margin: "14px 0" }}
+                >
                   {p.features.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
+              </div>
 
-                <div
+              <div>
+                <p
                   style={{
-                    display: "flex",
-                    gap: "8px",
-                    flexWrap: "wrap",
+                    fontSize: "0.74rem",
+                    color: "var(--text-light)",
                     marginBottom: "14px",
+                    fontWeight: 600,
                   }}
                 >
-                  <span
-                    style={{
-                      fontSize: "0.72rem",
-                      background: "var(--water-1)",
-                      color: "var(--primary)",
-                      padding: "4px 10px",
-                      borderRadius: "20px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {p.storage}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: "0.72rem",
-                      background: "var(--water-1)",
-                      color: "var(--primary)",
-                      padding: "4px 10px",
-                      borderRadius: "20px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {p.flow}
-                  </span>
-                </div>
+                  * {p.priceNote}
+                </p>
 
-                <div className="product-footer">
-                  <div className="product-price">
-                    <small>Price</small>
-                    <span
-                      style={{ fontSize: "1rem", color: "var(--text-mid)" }}
-                    >
-                      {p.price ?? "Call for Price"}
-                    </span>
-                  </div>
-                  <a
-                    href={waLink(
-                      `Hi! I'm interested in ${p.name}. Please share the price and availability.`,
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-product"
-                  >
-                    Enquire
-                  </a>
-                </div>
+                <a
+                  href={waLink(
+                    `Hi! I'm interested in the Dr. Aquagrand ${p.name} (RO MRP ${p.roPrice}). Please share details.`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-product"
+                  style={{ width: "100%", justifyContent: "center" }}
+                >
+                  <i className="fab fa-whatsapp" /> Get Quote
+                </a>
               </div>
             </article>
           ))}
         </div>
-
-        <div className="page-quote" style={{ marginTop: "48px" }}>
-          <h3>Kent — House of Purity</h3>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.85)",
-              marginTop: "12px",
-              lineHeight: 1.7,
-            }}
-          >
-            Kent RO systems remove arsenic, fluoride, lead, pesticides, bacteria
-            &amp; viruses. Zero Water Wastage Technology™ ensures no drop is
-            wasted. All models retain essential natural minerals via TDS
-            Control.
-          </p>
-          <div
-            style={{
-              marginTop: "24px",
-              display: "flex",
-              gap: "14px",
-              flexWrap: "wrap",
-            }}
-          >
-            <a
-              href={waLink(
-                "Hi! I want to buy a Kent RO purifier. Please help me choose the right model for my home.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-white"
-            >
-              <i className="fab fa-whatsapp" /> Get Kent Price
-            </a>
-          </div>
-        </div>
       </section>
 
-      {/* ── BLACK+DECKER ── */}
+      {/* ── 3. INDUSTRIAL RO PLANTS ── */}
       <section
-        id="blackdecker"
+        id="industrial-ro"
         className="container page-content"
         style={{ paddingTop: "80px" }}
       >
         <div className="section-header center" style={{ marginBottom: "48px" }}>
-          <div className="section-tag">Black+Decker</div>
-          <h2 className="section-title">
-            International{" "}
-            <span style={{ color: "var(--accent)" }}>RO Purifiers</span>
-          </h2>
-          <p className="section-sub">
-            BLACK+DECKER RO Water Purifiers — an international brand now
-            available in India, manufactured &amp; serviced by Kent RO. ISI
-            certified with modern kitchen aesthetics.
-          </p>
-        </div>
-
-        <div
-          style={{
-            background: "#1a1a1a",
-            borderRadius: "var(--radius)",
-            padding: "28px 32px",
-            display: "flex",
-            alignItems: "center",
-            gap: "24px",
-            marginBottom: "40px",
-            flexWrap: "wrap",
-          }}
-        >
-          <div style={{ flex: 1 }}>
-            <p
-              style={{
-                color: "#fff",
-                fontWeight: 700,
-                fontSize: "1.1rem",
-                marginBottom: "6px",
-              }}
-            >
-              BLACK+DECKER — Pure Water, Healthy Life
-            </p>
-            <p
-              style={{
-                color: "rgba(255,255,255,0.65)",
-                fontSize: "0.88rem",
-                lineHeight: 1.6,
-              }}
-            >
-              International brand brought to India by Kent RO. Multi-stage
-              purification with Copper &amp; Alkaline technology for tastier,
-              healthier drinking water.
-            </p>
-          </div>
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            <span
-              style={{
-                background: "#fff",
-                color: "#1a1a1a",
-                padding: "6px 14px",
-                borderRadius: "20px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-              }}
-            >
-              ISI Certified
-            </span>
-            <span
-              style={{
-                background: "#fff",
-                color: "#1a1a1a",
-                padding: "6px 14px",
-                borderRadius: "20px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-              }}
-            >
-              20 L/hr
-            </span>
-            <span
-              style={{
-                background: "#fff",
-                color: "#1a1a1a",
-                padding: "6px 14px",
-                borderRadius: "20px",
-                fontSize: "0.78rem",
-                fontWeight: 700,
-              }}
-            >
-              Kent Serviced
-            </span>
-          </div>
-        </div>
-
-        <div
-          className="products-grid"
-          style={{
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          }}
-        >
-          {BD_PRODUCTS.map((p) => (
-            <article
-              key={p.id}
-              className="product-card featured"
-              style={{ borderTop: "4px solid #1a1a1a" }}
-            >
-              <div
-                className="product-badge-tag"
-                style={{ background: "#1a1a1a", color: "#fff" }}
-              >
-                {p.badge}
-              </div>
-
-              <div
-                className="product-img-wrap"
-                style={{
-                  background:
-                    "linear-gradient(180deg,#2a2a2a18 0%,#1a1a1a08 100%)",
-                  minHeight: "180px",
-                }}
-              >
-                <img
-                  src="https://5.imimg.com/data5/EX/QH/MY-25030051/aquagrand-15-litres-aqua-natural-ro-auto-tds-controll-2cro-uv-250x250.png"
-                  alt={p.name}
-                  style={{ maxWidth: "100%", height: "auto" }}
-                />
-              </div>
-
-              <div className="product-body">
-                <div className="product-model" style={{ color: "#888" }}>
-                  Black+Decker by Kent RO
-                </div>
-                <h3 className="product-name">{p.name}</h3>
-
-                <ul className="product-features">
-                  {p.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "8px",
-                    flexWrap: "wrap",
-                    marginBottom: "14px",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: "0.72rem",
-                      background: "#f0f0f0",
-                      color: "#1a1a1a",
-                      padding: "4px 10px",
-                      borderRadius: "20px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {p.storage}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: "0.72rem",
-                      background: "#f0f0f0",
-                      color: "#1a1a1a",
-                      padding: "4px 10px",
-                      borderRadius: "20px",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {p.flow}
-                  </span>
-                </div>
-
-                <div className="product-footer">
-                  <div className="product-price">
-                    <small>Price</small>
-                    <span
-                      style={{ fontSize: "1rem", color: "var(--text-mid)" }}
-                    >
-                      {p.price ?? "Call for Price"}
-                    </span>
-                  </div>
-                  <a
-                    href={waLink(
-                      `Hi! I'm interested in the ${p.name} RO purifier. Please share price and details.`,
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-product"
-                    style={{
-                      background: "linear-gradient(135deg,#1a1a1a,#444)",
-                    }}
-                  >
-                    Enquire
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div
-          style={{
-            background: "linear-gradient(135deg,#1a1a1a,#333)",
-            borderRadius: "var(--radius)",
-            padding: "40px",
-            color: "#fff",
-            marginTop: "48px",
-          }}
-        >
-          <h3
-            style={{
-              fontFamily: "var(--font-playfair)",
-              fontSize: "clamp(1.5rem,2.5vw,2rem)",
-              marginBottom: "12px",
-            }}
-          >
-            Service: 1800 203 4255
-          </h3>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.75)",
-              marginBottom: "24px",
-              lineHeight: 1.7,
-            }}
-          >
-            Black+Decker RO purifiers are manufactured, sold &amp; serviced by
-            Kent RO in India. Contact us for pricing, availability, and
-            installation in your area.
-          </p>
-          <a
-            href={waLink(
-              "Hi! I want to enquire about Black+Decker RO purifiers. Please share price and details.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-white"
-          >
-            Get Price on WhatsApp
-          </a>
-        </div>
-      </section>
-
-      {/* ── COMMERCIAL ── */}
-      <section
-        id="commercial"
-        className="container page-content"
-        style={{ paddingTop: "80px" }}
-      >
-        <div className="section-header center" style={{ marginBottom: "48px" }}>
-          <div className="section-tag">Commercial &amp; Industrial</div>
+          <div className="section-tag">Industrial Series</div>
           <h2 className="section-title">
             Dr. Aquagrand{" "}
-            <span style={{ color: "var(--accent)" }}>RO Plants</span>
+            <span style={{ color: "var(--accent)" }}>Industrial RO Plants</span>
           </h2>
           <p className="section-sub">
-            Dr. Aquagrand commercial RO systems for offices, restaurants,
-            schools, hospitals, and industries — from 25 LPH to 2000 LPH with
-            5-stage filtration.
+            Heavy-duty SS Skid 202 industrial RO plants from 250 LPH to 2000 LPH
+            built with LUBI high-pressure pumps, CRI raw water pumps, LCM panels,
+            and FRP pressure vessels.
           </p>
         </div>
 
-        <h3
-          style={{
-            fontFamily: "var(--font-playfair)",
-            color: "var(--primary-dark)",
-            marginBottom: "28px",
-          }}
-        >
-          Small Commercial Plants (RO + UV)
-        </h3>
-        <div className="commercial-grid">
-          {COMMERCIAL_PRODUCTS.map((p) => (
-            <article key={p.id} className="commercial-card">
-              <div
-                style={{
-                  marginBottom: "14px",
-                  borderRadius: "10px",
-                  overflow: "hidden",
-                  background: "var(--water-1)",
-                  padding: "12px",
-                  textAlign: "center",
-                }}
-              >
-                <img
-                  src={p.image}
-                  alt={`${p.name} ${p.capacity}`}
-                  style={{
-                    maxWidth: "100%",
-                    maxHeight: "150px",
-                    objectFit: "contain",
-                    margin: "0 auto",
-                  }}
-                />
-              </div>
-              <h3>{p.name}</h3>
-              <p
-                style={{
-                  color: "var(--text-light)",
-                  fontSize: "0.8rem",
-                  marginBottom: "4px",
-                }}
-              >
-                {p.forUse}
-              </p>
-
-              <ul className="comm-specs">
-                <li>
-                  <span>RO Capacity</span> <span>{p.capacity}</span>
-                </li>
-                <li>
-                  <span>Filtration</span> <span>{p.filtration}</span>
-                </li>
-                <li>
-                  <span>RO MRP</span>{" "}
-                  <span style={{ color: "var(--primary)", fontWeight: 700 }}>
-                    {p.price}
-                  </span>
-                </li>
-                <li>
-                  <span>UV Variant</span> <span>{p.uvCapacity}</span>
-                </li>
-                <li>
-                  <span>UV MRP</span>{" "}
-                  <span style={{ color: "var(--accent)", fontWeight: 700 }}>
-                    {p.uvPrice}
-                  </span>
-                </li>
-              </ul>
-
-              <ul
-                className="product-features"
-                style={{ textAlign: "left", marginBottom: "12px" }}
-              >
-                {p.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-
-              <p
-                style={{
-                  fontSize: "0.72rem",
-                  color: "var(--text-light)",
-                  marginBottom: "16px",
-                }}
-              >
-                {p.priceNote}
-              </p>
-
-              <a
-                href={waLink(
-                  `Hi! I'm interested in the Dr. Aquagrand Commercial RO Plant (${p.capacity}). Please share details.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-product"
-                style={{ width: "100%", justifyContent: "center" }}
-              >
-                <i className="fab fa-whatsapp" /> Get Quote
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <h3
-          style={{
-            fontFamily: "var(--font-playfair)",
-            color: "var(--primary-dark)",
-            margin: "56px 0 28px",
-          }}
-        >
-          Industrial RO Plants
-        </h3>
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: "20px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
+            gap: "24px",
           }}
         >
           {INDUSTRIAL_PRODUCTS.map((p) => (
@@ -1197,102 +763,163 @@ export default function ProductPage() {
               key={p.id}
               className="commercial-card"
               style={{
-                textAlign: "center",
-                background: "linear-gradient(180deg,var(--water-1),#fff)",
+                background: "linear-gradient(180deg,var(--water-1) 0%,#fff 35%)",
                 border: "2px solid var(--water-2)",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
               }}
             >
-              <div
-                style={{
-                  marginBottom: "12px",
-                  borderRadius: "10px",
-                  overflow: "hidden",
-                  background: "#fff",
-                  padding: "10px",
-                  border: "1px solid var(--water-2)",
-                }}
-              >
-                <img
-                  src={p.image}
-                  alt={`Dr. Aquagrand ${p.name}`}
+              <div>
+                <div
                   style={{
-                    maxWidth: "100%",
-                    maxHeight: "140px",
-                    objectFit: "contain",
-                    margin: "0 auto",
+                    marginBottom: "14px",
+                    borderRadius: "12px",
+                    overflow: "hidden",
+                    background: "#fff",
+                    padding: "12px",
+                    border: "1px solid var(--water-2)",
+                    textAlign: "center",
                   }}
-                />
-              </div>
-              <h3
-                style={{
-                  fontFamily: "var(--font-playfair)",
-                  color: "var(--primary-dark)",
-                  fontSize: "1.1rem",
-                  marginBottom: "6px",
-                }}
-              >
-                {p.name}
-              </h3>
-              <p
-                style={{
-                  fontSize: "0.78rem",
-                  color: "var(--text-light)",
-                  marginBottom: "16px",
-                }}
-              >
-                {p.forUse}
-              </p>
+                >
+                  <img
+                    src={p.image}
+                    alt={`Dr. Aquagrand ${p.name}`}
+                    style={{
+                      maxWidth: "100%",
+                      maxHeight: "160px",
+                      objectFit: "contain",
+                      margin: "0 auto",
+                    }}
+                  />
+                </div>
 
-              <ul
-                className="product-features"
-                style={{ textAlign: "left", marginBottom: "16px" }}
-              >
-                {p.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
+                <div style={{ textAlign: "center", marginBottom: "14px" }}>
+                  <h3
+                    style={{
+                      fontFamily: "var(--font-playfair)",
+                      color: "var(--primary-dark)",
+                      fontSize: "1.25rem",
+                      marginBottom: "4px",
+                    }}
+                  >
+                    {p.name}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "0.8rem",
+                      color: "var(--text-light)",
+                    }}
+                  >
+                    {p.forUse}
+                  </p>
+                </div>
 
-              <div
-                style={{
-                  fontFamily: "var(--font-playfair)",
-                  fontSize: "1.5rem",
-                  fontWeight: 700,
-                  color: "var(--primary)",
-                  lineHeight: 1,
-                }}
-              >
-                {p.price}
+                <div
+                  style={{
+                    background: "#fff",
+                    border: "1px solid var(--water-2)",
+                    borderRadius: "10px",
+                    padding: "10px 12px",
+                    marginBottom: "18px",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: "0.74rem",
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.04em",
+                      color: "var(--primary)",
+                      marginBottom: "8px",
+                      paddingBottom: "6px",
+                      borderBottom: "1px solid var(--water-1)",
+                    }}
+                  >
+                    Technical Specifications
+                  </div>
+                  <ul
+                    style={{
+                      listStyle: "none",
+                      padding: 0,
+                      margin: 0,
+                      fontSize: "0.78rem",
+                    }}
+                  >
+                    {p.specs.map((spec) => (
+                      <li
+                        key={spec.label}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "baseline",
+                          gap: "8px",
+                          padding: "5px 0",
+                          borderBottom: "1px dashed #e6eef5",
+                        }}
+                      >
+                        <span style={{ color: "var(--text-mid)", textAlign: "left" }}>
+                          {spec.label}
+                        </span>
+                        <span
+                          style={{
+                            fontWeight: 700,
+                            color: "var(--primary-dark)",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {spec.qty}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div
-                style={{
-                  fontSize: "0.7rem",
-                  color: "var(--text-light)",
-                  marginBottom: "16px",
-                }}
-              >
-                {p.note}
+
+              <div style={{ textAlign: "center" }}>
+                <div
+                  style={{
+                    fontFamily: "var(--font-playfair)",
+                    fontSize: "1.6rem",
+                    fontWeight: 700,
+                    color: "var(--primary)",
+                    lineHeight: 1.1,
+                  }}
+                >
+                  {p.price}
+                </div>
+                <div
+                  style={{
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    color: "var(--text-light)",
+                    marginBottom: "14px",
+                  }}
+                >
+                  {p.note}
+                </div>
+                <a
+                  href={waLink(
+                    `Hi! I need a quote for Dr. Aquagrand ${p.name} (${p.price} ${p.note}). Please share details and installation info.`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-product"
+                  style={{
+                    width: "100%",
+                    justifyContent: "center",
+                    fontSize: "0.82rem",
+                  }}
+                >
+                  <i className="fab fa-whatsapp" /> Get Quote
+                </a>
               </div>
-              <a
-                href={waLink(
-                  `Hi! I need a quote for Dr. Aquagrand ${p.name}. Please share details and installation info.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-product"
-                style={{
-                  width: "100%",
-                  justifyContent: "center",
-                  fontSize: "0.78rem",
-                }}
-              >
-                <i className="fab fa-whatsapp" /> Get Quote
-              </a>
             </article>
           ))}
         </div>
 
         <div className="page-quote" style={{ marginTop: "48px" }}>
-          <h3>Need a Custom Capacity?</h3>
+          <h3>Need a Custom Industrial RO Capacity?</h3>
           <p
             style={{
               color: "rgba(255,255,255,0.85)",
@@ -1300,10 +927,9 @@ export default function ProductPage() {
               lineHeight: 1.7,
             }}
           >
-            We design and install RO plants beyond 2000 LPH for large
-            industries, townships, and government projects. All plants come with
-            5-stage filtration, high-pressure pumps, sand &amp; carbon media,
-            and UPVC piping.
+            We supply and install Dr. Aquagrand industrial RO plants tailored to
+            your raw water TDS and daily output requirement, complete with pre-treatment
+            sand &amp; carbon media and UPVC/SS piping.
           </p>
           <div
             style={{
@@ -1315,7 +941,7 @@ export default function ProductPage() {
           >
             <a
               href={waLink(
-                "Hi! I need a custom commercial/industrial RO plant. Please help me with a site survey and quotation.",
+                "Hi! I need a custom Dr. Aquagrand commercial/industrial RO plant. Please help me with a site survey and quotation.",
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -1336,14 +962,14 @@ export default function ProductPage() {
           <div>
             <h2>Not sure which RO is right for you?</h2>
             <p>
-              We test your water and recommend the perfect system — free of
-              charge.
+              We test your water and recommend the perfect Dr. Aquagrand system —
+              free of charge.
             </p>
           </div>
           <div className="cta-btns">
             <a
               href={waLink(
-                "Hi! I need help choosing the right RO purifier. Can you help me with a free water test?",
+                "Hi! I need help choosing the right Dr. Aquagrand RO purifier. Can you help me with a free water test?",
               )}
               target="_blank"
               rel="noopener noreferrer"

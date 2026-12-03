@@ -21,7 +21,7 @@ const AQUAGRAND_HOME_PRODUCTS = [
     badge: "Mineral Charge",
     color: "#0a4f7a",
     accent: "#00b4d8",
-    image: "/aquagrand-1.webp",
+    image: "/aquagrand-1.png",
     features: [
       "Mineral Charge Technology",
       "RO Purification & UV Led",
@@ -41,7 +41,7 @@ const AQUAGRAND_HOME_PRODUCTS = [
     badge: "Active Copper",
     color: "#b5541a",
     accent: "#e07830",
-    image: "/aquagrand-2.jpg",
+    image: "/aquagrand-2.png",
     features: [
       "Patented Active Copper Technology",
       "RO Purification & UV Led",
@@ -61,7 +61,7 @@ const AQUAGRAND_HOME_PRODUCTS = [
     badge: "Premium Copper",
     color: "#1a1a1a",
     accent: "#c9a84c",
-    image: "/aquagrand-3.jpg",
+    image: "/aquagrand-3.png",
     features: [
       "Patented Active Copper Technology",
       "RO Purification & UV Led",
@@ -81,7 +81,7 @@ const AQUAGRAND_HOME_PRODUCTS = [
     badge: "Popular",
     color: "#0077b6",
     accent: "#48cae4",
-    image: "/aquagrand-4.webp",
+    image: "/aquagrand-4.png",
     features: [
       "Mineral Charge Technology",
       "RO Purification & UV Led",
@@ -101,7 +101,7 @@ const AQUAGRAND_HOME_PRODUCTS = [
     badge: "Alkaline",
     color: "#2d6a4f",
     accent: "#74c69d",
-    image: "/aquagrand-5.jpg",
+    image: "/aquagrand-5.png",
     features: [
       "Patented Alkaline Technology",
       "RO Purification & UV Led",
@@ -121,7 +121,7 @@ const AQUAGRAND_HOME_PRODUCTS = [
     badge: "New",
     color: "#7b2d00",
     accent: "#e07830",
-    image: "/aquagrand-6.jpg",
+    image: "/aquagrand-6.png",
     features: [
       "Patented Active Copper Technology",
       "RO Purification & UV Led",

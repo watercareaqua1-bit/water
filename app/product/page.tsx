@@ -144,7 +144,7 @@ const COMMERCIAL_PRODUCTS = [
     uvCapacity: "60–80 Ltr./Hr.",
     uvPrice: "₹14,500/-",
     forUse: "Small offices, clinics, shops",
-    image: "/Commercial-RO-Plant–25–30-LPH.png",
+    image: "/25-30_ro.png",
     features: [
       "5 Stage Filtration",
       "RO Plant: 25–30 Ltr./Hr. Premium White (M.R.P.: ₹34,880/-)",
@@ -163,7 +163,7 @@ const COMMERCIAL_PRODUCTS = [
     uvCapacity: "100–120 Ltr./Hr.",
     uvPrice: "₹22,500/-",
     forUse: "Restaurants, medium offices",
-    image: "/commercial-ro-50-55.png",
+    image: "/50-55_ro.png",
     features: [
       "5 Stage Filtration",
       "RO Plant: 50–55 Ltr./Hr. Premium White (M.R.P.: ₹44,880/-)",
@@ -182,7 +182,7 @@ const COMMERCIAL_PRODUCTS = [
     uvCapacity: "200–220 Ltr./Hr.",
     uvPrice: "₹34,500/-",
     forUse: "Hotels, hospitals, schools",
-    image: "/commercial-ro-100-110.png",
+    image: "/100-110_ro.png",
     features: [
       "5 Stage Filtration (CTO / GAC / PPF)",
       "RO Plant: 100–110 Ltr./Hr. Premium White (M.R.P.: ₹95,000/-)",

@@ -29,22 +29,31 @@ interface Product {
 }
 
 const PRODUCTS: Product[] = [
-  {
+{
     id: 'ag-1',
-    badge: 'Best Seller',
-    badgeColor: '#e0f2fe',
-    badgeText: '#0369a1',
-    name: 'Classic Blue',
+    badge: 'MINERAL CHARGE',
+    badgeColor: '#cffafe',
+    badgeText: '#0891b2',
+    name: 'Dr. Aquagrand Mineral Charge (Blue)',
     tagline: 'Mineral Charge Technology',
+    technology: 'Mineral Charge Technology',
     purification: 'RO + UV + TA',
-    storage: '10 L',
+    storage: '10 Liters',
     tds: 'Up to 2,000 ppm',
-    features: ['Mineral Charge', 'RO + UV + UV Led', 'Taste Adjuster', 'Zero Pressure', 'Multi Source'],
-    price: '₹**,900',
-    accentLight: '#f0fdfa',
-    accentMid: '#0ea5e9',
-    accentDark: '#0c4a6e',
-    image: 'https://5.imimg.com/data5/EX/QH/MY-25030051/aquagrand-15-litres-aqua-natural-ro-auto-tds-controll-2cro-uv-250x250.png',
+    features: [
+      'Mineral Charge Technology',
+      'RO Purification & UV Led',
+      'Taste Adjuster',
+      'Works even at Zero Water Pressure',
+      'For Multiple Sources of Water',
+    ],
+    price: '₹18,900.00',
+    color: '#0a4f7a',
+    accent: '#0097b2',
+    accentLight: '#f0f9ff',
+    accentMid: '#0097b2',
+    accentDark: '#0f3d5e',
+    image: '/aquagrand-1.png',
   },
   {
     id: 'ag-2',

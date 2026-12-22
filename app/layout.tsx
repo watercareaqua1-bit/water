@@ -1,108 +1,75 @@
 import type { Metadata, Viewport } from 'next';
-import { Playfair_Display, DM_Sans, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
-import Topbar from '@/components/Topbar';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PromoPopup from '@/components/PromoPopup';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-playfair',
-  display: 'swap',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
-  title: 'Aquagrand Water Purifiers Sambalpur | RO Purifiers Odisha | watercareaqua.in',
-  description:
-    'Aquagrand – Premium RO Water Purifiers in Sambalpur, Odisha. Authorized dealer of Aquaguard, Kent, Pureit. Best RO purifier price, AMC, installation & repair service.',
-  keywords:
-    'RO water purifier Sambalpur, Aquaguard dealer Sambalpur, water purifier Odisha, Kent RO Sambalpur, commercial RO system, watercareaqua.in',
-  authors: [{ name: 'Aquagrand - watercareaqua.in' }],
-  robots: 'index, follow',
-  metadataBase: new URL('https://watercareaqua.in'),
-  alternates: { canonical: 'https://watercareaqua.in/' },
-  openGraph: {
-    type: 'website',
-    url: 'https://watercareaqua.in/',
-    title: 'Aquagrand Water Purifiers | RO Purifiers Sambalpur Odisha',
-    description:
-      'Premium RO Water Purifiers in Sambalpur, Odisha. Best price, expert service, genuine products.',
-  },
-  other: {
-    'geo.region': 'IN-OR',
-    'geo.placename': 'Sambalpur, Odisha, India',
-  },
-  icons: {
-    icon: [
-      { url: '/favicon.ico' },
-      { url: '/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicons/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/favicons/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
-      { url: '/favicons/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
-    ],
-    apple: [{ url: '/favicons/favicon-180x180.png', sizes: '180x180' }],
-  },
+  title: '404 — Service Unavailable',
+  robots: 'noindex, nofollow',
 };
 
-// ✅ themeColor must live here in Next.js 14+, not inside metadata
 export const viewport: Viewport = {
-  themeColor: '#0b6db8',
+  themeColor: '#0f172a',
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Aquagrand Water Purifiers',
-  url: 'https://watercareaqua.in',
-  telephone: ['+919938884401', '+919090807429'],
-  email: 'manasbarik25822@gmail.com',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Meher Nivas, Ainthapali Road, Opposite LIC Office',
-    addressLocality: 'Sambalpur',
-    addressRegion: 'Odisha',
-    postalCode: '768004',
-    addressCountry: 'IN',
-  },
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout() {
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable} ${cormorant.variable}`}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        />
-      </head>
-      <body>
-        <PromoPopup />
-        <Topbar />
-        <Navbar />
-        {children}
-        <Footer />
+    <html lang="en">
+      <body
+        style={{
+          margin: 0,
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontFamily: 'system-ui, -apple-system, sans-serif',
+          backgroundColor: '#f8fafc',
+          color: '#0f172a',
+          textAlign: 'center',
+          padding: '24px',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '460px',
+            backgroundColor: '#ffffff',
+            padding: '40px 32px',
+            borderRadius: '12px',
+            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.06)',
+            border: '1px solid #e2e8f0',
+          }}
+        >
+          <p
+            style={{
+              fontSize: '3.5rem',
+              fontWeight: 700,
+              margin: '0 0 8px 0',
+              color: '#dc2626',
+              lineHeight: 1,
+            }}
+          >
+            404
+          </p>
+          <h1
+            style={{
+              fontSize: '1.25rem',
+              fontWeight: 600,
+              margin: '0 0 12px 0',
+            }}
+          >
+            Server Issue — Service Suspended
+          </h1>
+          <p
+            style={{
+              fontSize: '0.95rem',
+              color: '#475569',
+              lineHeight: 1.5,
+              margin: 0,
+            }}
+          >
+            This website is temporarily unavailable due to a pending payment
+            issue. Please contact the administrator or developer to restore
+            service.
+          </p>
+        </div>
       </body>
     </html>
   );
